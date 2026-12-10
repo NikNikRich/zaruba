@@ -48,7 +48,7 @@
       <tbody>
         {% for row in block.nominations %}
         <tr>
-          <td class="mono">{{ row.nomination.starts_at|fmt_time }}–{{ row.nomination.ends_at|fmt_time }}</td>
+          <td class="mono">{% if row.nomination.has_timing %}{{ row.nomination.starts_at|fmt_time }}–{{ row.nomination.ends_at|fmt_time }}{% else %}<span class="muted">в блоке</span>{% endif %}</td>
           <td>{{ row.nomination.title }}</td>
           <td>{% if row.performances %}{{ row.performances|length }}{% else %}<span class="muted">уточняется</span>{% endif %}</td>
           <td><span class="badge">{{ row.nomination.status.label }}</span></td>
@@ -121,8 +121,8 @@
         {% endfor %}
       </tbody>
     </table>
-    <p class="muted small">Это единственное подтверждённое время выпуска: мастер-классы идут
-    до начала первого дня. Цены и условия записи — на странице <a href="/judges">жюри</a>.</p>
+    <p class="muted small">Мастер-классы идут днём до начала первого блока. Цены и условия
+    записи — на странице <a href="/judges">жюри</a>.</p>
   </article>
   {% endif %}
 
@@ -143,8 +143,10 @@
     </li>
     {% endfor %}
   </ul>
-  <p class="muted small">{% if edition.blocks %}Тайминг блоков показан для предпросмотра:
-  он собран из демонстрационных выступлений и не является официальным расписанием.
+  <p class="muted small">{% if edition.blocks %}Сетка блоков собрана с афиш «Тайминг чемпионата»
+  (09.12.2026) и «Программа чемпионата» (10.12.2026). Время блока — его старт и ближайший
+  рубеж с афиши (награждение, шоукейсы, закрытие); время отдельных номинаций на афишах
+  не печаталось, поэтому в таблице стоит «в блоке».
   {% else %}Тайминг и программа чемпионата опубликованы афишами сообщества 09 и 10 декабря
   2026 года — ссылки в источниках выше. В сетку они не перенесены: время блоков и порядок
   выходов набраны на картинке, и перепечатывать их по памяти мы не будем.{% endif %}</p>

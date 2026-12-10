@@ -70,16 +70,20 @@ def test_home_does_not_link_to_missing_pages(client: TestClient) -> None:
 
 
 def test_schedule_renders_nominations_and_master_classes(client: TestClient) -> None:
-    """Сетки блоков нет, зато есть номинации по дням и время мастер-классов."""
+    """Сетка блоков взята с афиш, время мастер-классов — из формы записи."""
 
     html = client.get("/schedule").text
 
     assert "БЕСТ ЗАРУБА КИДС" in html
     assert 'id="master-classes"' in html
     assert "10:00–11:30" in html
-    # Тайминг вышел афишей 09.12.2026: вместо «уточняется» страница говорит, где он.
-    assert "по афише сообщества" in html
-    assert 'id="block-day1-solo"' not in html, "выдуманных блоков 2025 в расписании 2026 нет"
+    # Сетка из афиш 261 и 262: блок первого дня и старт взрослого блока 13 декабря.
+    assert 'id="block-day1-championship"' in html
+    assert "17:00–20:30" in html
+    assert "15:30–20:00" in html
+    # Время отдельных номинаций на афишах не печаталось — в таблице честное «в блоке».
+    assert "в блоке" in html
+    assert 'id="block-day1-solo"' not in html, "демо-блоки 2025 в расписании 2026 не рисуются"
 
 
 def test_schedule_day_filter(client: TestClient) -> None:

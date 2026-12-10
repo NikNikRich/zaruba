@@ -450,7 +450,16 @@ def test_2026_has_official_volume(edition_2026: Path) -> None:
     assert len(edition.nominations) == 15
     assert len(edition.judges) == 5
     assert edition.registration_until.isoformat() == "2026-12-07"
-    assert not edition.blocks, "тайминг блоков 2026 не опубликован — блоков быть не должно"
+    # Сетка с афиш 261 (09.12.2026) и 262 (10.12.2026): три блока, время сверено
+    # по двум афишам. Время отдельных номинаций на афишах не печаталось.
+    assert [
+        (block.slug, block.starts_at.isoformat(), block.ends_at.isoformat())
+        for block in edition.blocks
+    ] == [
+        ("day1-championship", "17:00:00", "20:30:00"),
+        ("day2-kids-teams", "09:30:00", "12:45:00"),
+        ("day2-adults-teams", "15:30:00", "20:00:00"),
+    ]
     assert not any(item.has_timing for item in edition.nominations)
     assert {item.day for item in edition.nominations} == {1, 2}
 
