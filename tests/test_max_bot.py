@@ -553,16 +553,16 @@ def test_schedule_answer_lists_blocks_with_time() -> None:
     assert "12 декабря" in body["text"]
 
 
-def test_schedule_without_timing_points_to_the_published_poster() -> None:
-    """Сетки в тексте нет, но тайминг вышел афишей: бот говорит, где смотреть."""
+def test_schedule_of_the_live_edition_lists_blocks_with_time() -> None:
+    """Сетка 2026 опубликована афишами: бот называет время блоков, а не отсылает к картинке."""
 
     live = load_latest(bot_settings()).edition
-    assert not live.blocks, "в 2026 появился тайминг — обновите ожидание теста"
+    assert live.blocks, "тайминг 2026 пропал — обновите ожидание теста"
 
     body = reply("во сколько блоки", edition=live)
 
-    assert "афишами" in body["text"]
-    assert "12–13 декабря 2026" in body["text"]
+    assert "• 17:00–20:30 · Чемпионат, 1 день — соло, дуэты, мини-группы" in body["text"]
+    assert "• 15:30–20:00 · Команды, второй (взрослый) блок" in body["text"]
     assert link_url(body) == f"{SITE}/schedule"
 
 

@@ -93,18 +93,44 @@ def test_preview_rows_fill_the_catalog() -> None:
 
     assert summary.preview["studios"] == 12
     assert summary.preview["participants"] == 89
-    assert summary.preview["blocks"] == 4
+    # Демо-сетки блоков больше нет: время блоков 2026 опубликовано афишами,
+    # и примеры в листе «Расписание» дублировали бы подтверждённую сетку.
+    assert summary.preview["blocks"] == 0
+    assert "blocks" not in data
     assert summary.preview["performances"] == 31
     for section in ("studios", "participants", "performances"):
         assert all(row["demo"] is True for row in data[section]), section
 
 
 def test_timing_patches_only_touch_time() -> None:
-    data, _ = build_overlay(TABLES, BASE)
-    patches = [row for row in data["nominations"] if "starts_at" in row]
+    """Патч времени номинации — только границы: название и источник остаются в базе."""
 
-    assert len(patches) == 15
+    base = yaml.safe_load(BASE.read_text(encoding="utf-8"))
+    overlay = {
+        "blocks": [
+            {
+                "slug": "demo-block",
+                "day": 1,
+                "title": "Демо-блок",
+                "starts_at": "10:00",
+                "ends_at": "12:00",
+                "stage": "Сцена",
+                "nominations": ["best-solo-kids"],
+                "note": None,
+            }
+        ],
+        "performances": [
+            {"slug": "p1", "nomination": "best-solo-kids", "scheduled_at": "2026-12-12T10:10:00"},
+            {"slug": "p2", "nomination": "best-solo-kids", "scheduled_at": "2026-12-12T11:20:00"},
+        ],
+    }
+
+    patches = timing_patches(base, overlay)
+
+    assert [row["slug"] for row in patches] == ["best-solo-kids"]
     assert all(set(row) == {"slug", "starts_at", "ends_at"} for row in patches)
+    assert patches[0]["starts_at"] == "10:10"
+    assert patches[0]["ends_at"] == "11:30", "конец — последний выход плюс 10 минут"
 
 
 def test_overlay_is_ignored_without_the_flag() -> None:
@@ -112,15 +138,21 @@ def test_overlay_is_ignored_without_the_flag() -> None:
     preview = load_edition(BASE, preview=True).edition
 
     assert not plain.studios and not plain.participants and not plain.performances
-    assert not plain.blocks and not plain.nomination_index["best-kids"].has_timing
+    # Сетка блоков — подтверждённая (афиши 261 и 262), overlay её не подменяет.
+    assert [block.slug for block in plain.blocks] == [
+        "day1-championship",
+        "day2-kids-teams",
+        "day2-adults-teams",
+    ]
+    assert not plain.nomination_index["best-kids"].has_timing
 
     assert len(preview.studios) == 12
     assert len(preview.participants) == 89
     assert len(preview.performances) == 31
-    assert len(preview.blocks) == 4
+    assert [block.slug for block in preview.blocks] == [block.slug for block in plain.blocks]
     kids = preview.nomination_index["best-kids"]
     assert kids.name == "БЕСТ ЗАРУБА КИДС", "патч не должен менять подтверждённое название"
-    assert kids.starts_at is not None and kids.ends_at is not None
+    assert kids.starts_at is None and kids.ends_at is None
 
 
 def test_written_overlay_loads_and_drops(tmp_path: Path, venues) -> None:
@@ -204,7 +236,7 @@ def test_cli_check_write_and_drop(tmp_path: Path, capsys: pytest.CaptureFixture[
     out_dir = tmp_path / "2026.d"
 
     assert main(["--check", "--tables-dir", str(TABLES), "--base", str(BASE)]) == 0
-    assert "real: 20, preview: 142" in capsys.readouterr().out
+    assert "real: 23, preview: 138" in capsys.readouterr().out
 
     args = ["--tables-dir", str(TABLES), "--base", str(BASE), "--out-dir", str(out_dir)]
     assert main(args) == 0
@@ -420,9 +452,9 @@ def test_preview_pages_are_filled(preview_client: TestClient) -> None:
     assert 'content="noindex, nofollow"' in filtered
 
     schedule = preview_client.get("/schedule").text
-    assert 'id="block-day1-solo-duet"' in schedule
+    assert 'id="block-day1-championship"' in schedule
     assert 'id="block-day2-adults-teams"' in schedule
-    assert "Демонстрационный тайминг" in schedule
+    assert "17:00–20:30" in schedule
     assert "пример" in schedule
     assert "тайминг уточняется" not in schedule
 

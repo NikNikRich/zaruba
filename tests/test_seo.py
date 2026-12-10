@@ -119,8 +119,8 @@ def test_home_has_event_json_ld(client: TestClient) -> None:
 
     assert event["@context"] == "https://schema.org"
     assert event["name"].startswith("«ЗАРУБА» 2026")
-    assert event["startDate"] == "2026-12-12", "тайминга блоков нет — только дата"
-    assert event["endDate"] == "2026-12-13"
+    assert event["startDate"] == "2026-12-12T17:00:00+05:00", "время из блока афиши"
+    assert event["endDate"] == "2026-12-13T20:00:00+05:00"
     assert event["location"]["name"] == "КТЗ «Золотые ворота Сибири»"
     assert event["location"]["address"]["streetAddress"] == "ул. Герцена, 87"
     assert event["eventAttendanceMode"] == "https://schema.org/OfflineEventAttendanceMode"
