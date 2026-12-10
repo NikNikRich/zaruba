@@ -83,6 +83,8 @@ def test_schedule_renders_nominations_and_master_classes(client: TestClient) -> 
     assert "15:30–20:00" in html
     # Время отдельных номинаций на афишах не печаталось — в таблице честное «в блоке».
     assert "в блоке" in html
+    # Число заявок — из нумерации списков афиши 262, а не «уточняется».
+    assert "23" in html and "по афише" in html
     assert 'id="block-day1-solo"' not in html, "демо-блоки 2025 в расписании 2026 не рисуются"
 
 
