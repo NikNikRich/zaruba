@@ -70,14 +70,15 @@ def test_home_does_not_link_to_missing_pages(client: TestClient) -> None:
 
 
 def test_schedule_renders_nominations_and_master_classes(client: TestClient) -> None:
-    """Тайминга блоков нет, зато есть номинации по дням и время мастер-классов."""
+    """Сетки блоков нет, зато есть номинации по дням и время мастер-классов."""
 
     html = client.get("/schedule").text
 
     assert "БЕСТ ЗАРУБА КИДС" in html
     assert 'id="master-classes"' in html
     assert "10:00–11:30" in html
-    assert "тайминг уточняется" in html
+    # Тайминг вышел афишей 09.12.2026: вместо «уточняется» страница говорит, где он.
+    assert "по афише сообщества" in html
     assert 'id="block-day1-solo"' not in html, "выдуманных блоков 2025 в расписании 2026 нет"
 
 
@@ -148,7 +149,9 @@ def test_live_pages_show_registration_status_not_examples(live_client: TestClien
 
     for path in ("/", "/participants", "/performances"):
         html = live_client.get(path).text
-        assert "приём заявок" in html, path
+        # Приём закрыт 07.12.2026, поэтому на странице «Приём заявок завершён» —
+        # проверка регистронезависимая: важно, что раздел говорит о ходе заявок.
+        assert "приём заявок" in html.casefold(), path
 
 
 def test_pages_warn_about_past_edition(client: TestClient) -> None:
@@ -176,7 +179,9 @@ def test_pages_warn_about_past_edition(client: TestClient) -> None:
         "/search",
         "/venue",
     ):
-        assert "завершён" not in client.get(path).text, path
+        # Слово «завершён» на свежих страницах законно («Приём заявок завершён»):
+        # проверяем именно полосу архива, а не слово.
+        assert "выпуск 2026 завершён" not in client.get(path).text.casefold(), path
 
 
 def test_demo_rows_are_marked(client: TestClient) -> None:
