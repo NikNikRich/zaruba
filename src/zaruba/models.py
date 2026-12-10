@@ -284,6 +284,10 @@ class Nomination(Strict):
     levels: list[NominationLevel] = Field(default_factory=list, max_length=2)
     min_participants: int | None = Field(default=None, ge=2, le=40)
     max_participants: int | None = Field(default=None, ge=2, le=40)
+    # Сколько заявок в номинации — по нумерации списка на афише «Программа
+    # чемпионата» (пост 262, 10.12.2026). Не путать с `performances`: выступление
+    # появляется после жеребьёвки, а заявка уже подана и напечатана организатором.
+    entries: int | None = Field(default=None, ge=1, le=200)
     day: int | None = Field(default=None, ge=1, le=3)
     starts_at: time | None = None
     ends_at: time | None = None

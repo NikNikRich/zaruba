@@ -1,9 +1,10 @@
 # Выпуск 2026 — текущий. Все поля взяты из «Положения ЗАРУБА 12-13 декабря 2026»
-# и официальных постов сообщества (docs/01-research.md §1.6, §1.6.1–1.6.6).
+# и официальных постов сообщества (docs/01-research.md §1.6, §1.6.1–1.6.6, §1.6.9).
 # Чего здесь нет и почему:
-#   * сетка блоков и порядок выступлений — не опубликованы; время начала дней
-#     есть только на афише кассы (12 декабря 17:00, 13 декабря 09:30–21:00);
-#   * списки участников и студий — приём заявок до 07.12.2026;
+#   * времени каждой номинации внутри блока — на афишах его нет (число заявок
+#     есть в поле `entries`, но время — нет);
+#   * списков участников и студий — имена напечатаны на афише, но студии не
+#     указаны, а несовершеннолетние публикуются по инициалам и с согласием (§6.21);
 #   * призовой фонд по номинациям — в PDF таблица без структуры, не выдумываем.
 edition: 2026
 title: «ЗАРУБА» 2026
@@ -74,10 +75,9 @@ sources:
     url: https://tyumen.kassy.ru/organizer/2-846/
     retrieved_at: "2026-11-18"
     trust: official
-  # Тайминг и программа вышли 09–10.12.2026 афишами постов: время блоков и
-  # порядок выходов нарисованы на картинке. В сетку сайта они не перенесены —
-  # перепечатать цифры с афиши «на глаз» значит выдумать их, поэтому страница
-  # расписания ссылается на публикацию, а не изображает тайминг.
+  # Тайминг и программа вышли 09–10.12.2026 афишами постов. Сетка блоков внесена
+  # в `blocks` после того, как обе афиши прочитали OCR дважды и сверили между
+  # собой (§1.6.9); номера заявок в списках дали поле `entries` у номинаций.
   - id: vk-timing
     title: 'Сообщество «ЗАРУБА72» — тайминг мастер-классов и чемпионата (09.12.2026)'
     url: https://vk.com/wall-185685166_261
@@ -104,12 +104,17 @@ contacts:
 
 # «Положение 2026»: БЕГ — команда занимается до 3 лет и выступает без хореографа,
 # ПРО — больше 3 лет и/или с хореографом. Это стаж, а не «уровень мастерства».
+# `entries` — число заявок по нумерации списков на афише «Программа чемпионата»
+# (пост 262, 10.12.2026). Номера сверены скриптом: нумерация участников идёт без
+# пропусков везде, кроме раздела «ВАРСИТИ ПРО» (потерян номер 4), поэтому у
+# best-varsity число не выставлено — там афиша даёт «1–3, 5–7» и итог неочевиден.
 nominations:
   - slug: best-baby
     name: БЕСТ ЗАРУБА БЕЙБИ
     format: team
     age_group: "3-6"
     min_participants: 6
+    entries: 2
     day: 2
     source_id: polozhenie-2026
   - slug: best-kids
@@ -118,6 +123,7 @@ nominations:
     age_group: "7-11"
     levels: [beg, pro]
     min_participants: 6
+    entries: 12
     day: 2
     source_id: polozhenie-2026
   - slug: best-juniors
@@ -126,6 +132,7 @@ nominations:
     age_group: "12-14"
     levels: [beg, pro]
     min_participants: 6
+    entries: 30
     day: 2
     source_id: polozhenie-2026
   - slug: best-varsity
@@ -142,6 +149,7 @@ nominations:
     age_group: "18+"
     levels: [beg, pro]
     min_participants: 6
+    entries: 20
     day: 2
     source_id: polozhenie-2026
   - slug: best-heels
@@ -151,6 +159,7 @@ nominations:
     age_group: "16+"
     levels: [beg]
     min_participants: 6
+    entries: 8
     day: 2
     note: Каблук не ниже 7 см, без железных набоек.
     source_id: polozhenie-2026
@@ -161,6 +170,7 @@ nominations:
     age_group: "16+"
     levels: [beg]
     min_participants: 6
+    entries: 6
     day: 2
     note: Frame up strip, каблук не ниже 7 см.
     source_id: polozhenie-2026
@@ -171,6 +181,7 @@ nominations:
     age_group: "16+"
     levels: [pro]
     min_participants: 6
+    entries: 9
     day: 2
     note: Frame up strip или heels, каблук.
     source_id: polozhenie-2026
@@ -180,6 +191,7 @@ nominations:
     format: team
     age_group: any
     min_participants: 6
+    entries: 3
     day: 2
     note: Экспериментальное решение в хореографии.
     source_id: polozhenie-2026
@@ -188,12 +200,14 @@ nominations:
     format: solo
     age_group: "10-15"
     levels: [pro]
+    entries: 23
     day: 1
     source_id: polozhenie-2026
   - slug: best-duets-kids
     name: БЕСТ ЗАРУБА ДУЭТЫ ДЕТИ
     format: duet
     age_group: "14-17"
+    entries: 10
     day: 1
     source_id: polozhenie-2026
   - slug: best-solo-adults-sneakers
@@ -201,6 +215,7 @@ nominations:
     format: solo
     age_group: "16+"
     levels: [pro]
+    entries: 14
     day: 1
     note: Кроссовки или без обуви.
     source_id: polozhenie-2026
@@ -210,6 +225,7 @@ nominations:
     format: solo
     age_group: "16+"
     levels: [pro]
+    entries: 26
     day: 1
     note: Только каблук не ниже 7 см.
     source_id: polozhenie-2026
@@ -217,6 +233,7 @@ nominations:
     name: БЕСТ ЗАРУБА ДУЭТЫ АДЛТС
     format: duet
     age_group: "18+"
+    entries: 10
     day: 1
     source_id: polozhenie-2026
   - slug: best-mini-groups
@@ -226,6 +243,7 @@ nominations:
     levels: [beg, pro]
     min_participants: 3
     max_participants: 5
+    entries: 10
     day: 1
     note: Ограничений по стилю нет.
     source_id: polozhenie-2026

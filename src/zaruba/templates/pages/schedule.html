@@ -50,7 +50,7 @@
         <tr>
           <td class="mono">{% if row.nomination.has_timing %}{{ row.nomination.starts_at|fmt_time }}–{{ row.nomination.ends_at|fmt_time }}{% else %}<span class="muted">в блоке</span>{% endif %}</td>
           <td>{{ row.nomination.title }}</td>
-          <td>{% if row.performances %}{{ row.performances|length }}{% else %}<span class="muted">уточняется</span>{% endif %}</td>
+          <td>{% if row.performances %}{{ row.performances|length }}{% elif row.nomination.entries %}{{ row.nomination.entries }} <span class="muted small">по афише</span>{% else %}<span class="muted">уточняется</span>{% endif %}</td>
           <td><span class="badge">{{ row.nomination.status.label }}</span></td>
         </tr>
         {% endfor %}

@@ -440,6 +440,21 @@ def test_glossary_file_with_duplicate_style_is_reported(tmp_path: Path) -> None:
     assert "направление описано дважды" in str(error.value)
 
 
+def test_2026_entry_counts_come_from_the_program_poster(edition_2026: Path) -> None:
+    """§1.6.9: число заявок — из нумерации списков на афише 262, а не «примерно»."""
+
+    edition = load_edition(edition_2026).edition
+    entries = {item.slug: item.entries for item in edition.nominations}
+
+    assert entries["best-solo-kids"] == 23
+    assert entries["best-solo-adults-heels"] == 26
+    assert entries["best-juniors"] == 30, "ДЖУНИОРС: 24 в БЕГ и 6 в ПРО"
+    assert entries["best-mini-groups"] == 10, "мини-группы: 5 в БЕГ и 5 в ПРО"
+    # В разделе «ВАРСИТИ ПРО» афиша потеряла номер 4 — число не выставляем.
+    assert entries["best-varsity"] is None
+    assert sum(value for value in entries.values() if value) == 183
+
+
 def test_2026_has_official_volume(edition_2026: Path) -> None:
     """§1.6.1: 15 номинаций, два дня, без выдуманного тайминга."""
 
