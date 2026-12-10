@@ -157,9 +157,18 @@ def test_banner_shows_on_home_and_schedule(content_settings: Settings) -> None:
         assert 'href="/schedule"' in response.text
 
 
-def test_banner_is_absent_without_alerts(client: TestClient) -> None:
-    assert "alert-band" not in client.get("/").text
-    assert "alert-band" not in client.get("/schedule").text
+def test_banner_is_absent_without_alerts(content_settings: Settings) -> None:
+    """Нет опубликованных строк — нет плашки.
+
+    Проверяем на копии контента с пустым `alerts.yaml`: в боевом файле строка есть
+    всегда, и «пусто» на нём уже не воспроизвести.
+    """
+
+    content_settings.alerts_file.write_text("alerts: []\n", encoding="utf-8")
+
+    with TestClient(create_app(content_settings)) as app_client:
+        assert "alert-band" not in app_client.get("/").text
+        assert "alert-band" not in app_client.get("/schedule").text
 
 
 def test_draft_alert_does_not_reach_the_page(content_settings: Settings) -> None:

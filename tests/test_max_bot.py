@@ -553,15 +553,16 @@ def test_schedule_answer_lists_blocks_with_time() -> None:
     assert "12 декабря" in body["text"]
 
 
-def test_schedule_without_timing_says_it_is_not_published() -> None:
-    """У 2026 тайминга нет: бот честно говорит об этом и не выдумывает часы."""
+def test_schedule_without_timing_points_to_the_published_poster() -> None:
+    """Сетки в тексте нет, но тайминг вышел афишей: бот говорит, где смотреть."""
 
     live = load_latest(bot_settings()).edition
     assert not live.blocks, "в 2026 появился тайминг — обновите ожидание теста"
 
     body = reply("во сколько блоки", edition=live)
 
-    assert "не опубликован" in body["text"]
+    assert "афишами" in body["text"]
+    assert "12–13 декабря 2026" in body["text"]
     assert link_url(body) == f"{SITE}/schedule"
 
 
