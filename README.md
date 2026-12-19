@@ -144,7 +144,7 @@ Zaruba/
 ## Запуск сайта
 
 ```powershell
-cd C:\well-service-platform\Zaruba
+cd C:\well-service-platform\архив\Zaruba
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\.venv\Scripts\python.exe -m uvicorn zaruba.main:app --reload --port 8000
@@ -378,7 +378,7 @@ start presentation\index.html
 ## Проверка документов
 
 ```powershell
-cd C:\well-service-platform\Zaruba
+cd C:\well-service-platform\архив\Zaruba
 python tools\check_md_tables.py   # OK: all tables consistent
 python tools\check_md_chars.py    # OK: битых символов нет
 python tools\check_html.py        # OK: разметка корректна, слайдов: 15
