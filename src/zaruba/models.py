@@ -285,7 +285,8 @@ class Nomination(Strict):
     min_participants: int | None = Field(default=None, ge=2, le=40)
     max_participants: int | None = Field(default=None, ge=2, le=40)
     # Сколько заявок в номинации — по нумерации списка на афише «Программа
-    # чемпионата» (пост 262, 10.12.2026). Не путать с `performances`: выступление
+    # чемпионата»; финальные числа — пост 264 (12.12.2026). Не путать с
+    # `performances`: выступление
     # появляется после жеребьёвки, а заявка уже подана и напечатана организатором.
     entries: int | None = Field(default=None, ge=1, le=200)
     day: int | None = Field(default=None, ge=1, le=3)
@@ -847,6 +848,9 @@ class JudgeScore(Strict):
 
     performance: Slug | None = None
     nomination: Slug
+    # Уровень зачёта («БЕГ» / «ПРО») — когда организаторы публикуют итоги
+    # отдельными списками: у одной номинации тогда два набора мест.
+    level: NominationLevel | None = None
     studio: str | None = Field(default=None, max_length=80)
     participant: str = Field(min_length=2, max_length=80)
     score: float = Field(ge=0, le=SCORE_MAX)
@@ -855,11 +859,24 @@ class JudgeScore(Strict):
 
 
 class ScoreFeed(Strict):
-    """Файл `content/scores.yaml`: подтверждённые оценки одного выпуска."""
+    """Файл `content/scores.yaml`: подтверждённые оценки одного выпуска.
+
+    `source_ids` — первоисточники строк: записи в `sources` выпуска. У протокола
+    главного судьи это лист «Оценки судей», у официальных итогов — публикации
+    сообщества «ЗАРУБА72» во ВКонтакте, по одной на пост (§6.28). Пустой список —
+    источник не назван, и на странице ссылок на него не будет.
+    """
 
     edition: int = Field(ge=2010, le=2100)
     updated_at: datetime
+    source_ids: list[Slug] = Field(default_factory=list, max_length=8)
     rows: list[JudgeScore] = Field(default_factory=list, max_length=2000)
+
+    @model_validator(mode="after")
+    def _unique_sources(self) -> ScoreFeed:
+        if len(set(self.source_ids)) != len(self.source_ids):
+            raise ValueError("source_ids: источник указан дважды")
+        return self
 
     @property
     def published(self) -> list[JudgeScore]:

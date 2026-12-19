@@ -1,12 +1,14 @@
 import re
 import struct
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
 from zaruba.config import Settings
+from zaruba.content import load_site
 from zaruba.main import create_app
 from zaruba.templating import money
 
@@ -160,8 +162,12 @@ def test_live_pages_show_registration_status_not_examples(live_client: TestClien
         assert "приём заявок" in html.casefold(), path
 
 
-def test_pages_warn_about_past_edition(client: TestClient) -> None:
-    """§6.3: архивный выпуск помечен полосой, свежий — нет."""
+def test_pages_warn_about_past_edition(client: TestClient, demo_settings: Settings) -> None:
+    """§6.3: архивный выпуск помечен полосой, свежий — нет.
+
+    Свежесть зависит от календаря: после последней даты выпуска полоса
+    «завершён» появляется и у него — правило то же, что у 2025.
+    """
 
     for path in (
         "/performances",
@@ -172,11 +178,11 @@ def test_pages_warn_about_past_edition(client: TestClient) -> None:
     ):
         assert "Выпуск 2025 завершён" in client.get(path).text, path
 
+    latest = next(item for item in load_site(demo_settings) if item.year == 2026)
+    finished = latest.edition.dates[-1] < date.today()
     for path in (
         "/",
         "/event",
-        "/history",
-        "/ratings",
         "/schedule",
         "/judges",
         "/tickets",
@@ -187,6 +193,14 @@ def test_pages_warn_about_past_edition(client: TestClient) -> None:
     ):
         # Слово «завершён» на свежих страницах законно («Приём заявок завершён»):
         # проверяем именно полосу архива, а не слово.
+        html = client.get(path).text.casefold()
+        if finished:
+            assert "выпуск 2026 завершён" in html, path
+        else:
+            assert "выпуск 2026 завершён" not in html, path
+
+    for path in ("/history", "/ratings"):
+        # У архива и рейтингов своя шапка: полосу выпуска они не рисуют.
         assert "выпуск 2026 завершён" not in client.get(path).text.casefold(), path
 
 

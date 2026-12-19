@@ -18,6 +18,7 @@ from ..models import (
     DataStatus,
     EditionBundle,
     Nomination,
+    NominationLevel,
     ResultNomination,
     ResultRow,
     Results,
@@ -184,6 +185,8 @@ class ScoreNomination:
     title: str
     day: int | None
     number: int | None
+    # Уровень зачёта: у номинации с двумя уровнями два списка и два набора мест.
+    level: NominationLevel | None
     lines: list[ScoreLine]
 
 
@@ -191,8 +194,18 @@ class ScoreNomination:
 class ScoreBoard:
     edition: int
     updated_at: datetime
+    # Первоисточники строк: записи из `sources` выпуска (`ScoreFeed.source_ids`).
+    sources: list[Source]
     nominations: list[ScoreNomination]
     rows: int
+
+
+def _level_rank(level: NominationLevel | None) -> int:
+    """Порядок блоков внутри номинации: без уровня, затем БЕГ, затем ПРО."""
+
+    if level is None:
+        return 0
+    return 1 if level is NominationLevel.BEG else 2
 
 
 def scores_view(bundle: EditionBundle, feed: ScoreFeed) -> ScoreBoard | None:
@@ -217,13 +230,13 @@ def scores_view(bundle: EditionBundle, feed: ScoreFeed) -> ScoreBoard | None:
         per_day[nomination.day] = per_day.get(nomination.day, 0) + 1
         order[nomination.slug] = per_day[nomination.day]
 
-    grouped: dict[str, list[ScoreLine]] = {}
+    grouped: dict[tuple[str, NominationLevel | None], list[ScoreLine]] = {}
     for row in published:
         found = index.get(row.nomination)
         if found is None:
             # Проверка при загрузке это уже отсекла; страховка для рендера.
             continue
-        grouped.setdefault(row.nomination, []).append(
+        grouped.setdefault((row.nomination, row.level), []).append(
             ScoreLine(
                 participant=row.participant,
                 studio=row.studio,
@@ -234,7 +247,7 @@ def scores_view(bundle: EditionBundle, feed: ScoreFeed) -> ScoreBoard | None:
         )
 
     nominations: list[ScoreNomination] = []
-    for slug, lines in grouped.items():
+    for (slug, level), lines in grouped.items():
         found = index[slug]
         lines.sort(key=lambda line: (line.place is None, line.place or 0, -line.score))
         nominations.append(
@@ -243,13 +256,19 @@ def scores_view(bundle: EditionBundle, feed: ScoreFeed) -> ScoreBoard | None:
                 title=found.title,
                 day=found.day,
                 number=order.get(slug),
+                level=level,
                 lines=lines,
             )
         )
-    nominations.sort(key=lambda item: (item.day or 0, item.number or 0))
+    nominations.sort(key=lambda item: (item.day or 0, item.number or 0, _level_rank(item.level)))
     return ScoreBoard(
         edition=feed.edition,
         updated_at=feed.updated_at,
+        sources=[
+            edition.source_index[source_id]
+            for source_id in feed.source_ids
+            if source_id in edition.source_index
+        ],
         nominations=nominations,
         rows=sum(len(item.lines) for item in nominations),
     )

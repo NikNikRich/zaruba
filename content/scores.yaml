@@ -1,0 +1,1172 @@
+edition: 2026
+updated_at: '2026-12-19T18:06:24+05:00'
+source_ids:
+- vk-results-day1
+- vk-results-day2-part1
+- vk-results-day2-part2
+rows:
+- nomination: best-solo-kids
+  level: pro
+  participant: ЛИСИЧКА
+  score: 121.3
+  place: 1
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: С. М.
+  score: 120.0
+  place: 2
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: Г. В.
+  score: 117.1
+  place: 3
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: П. У.
+  score: 113.3
+  place: 4
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: GUR'YASHA
+  score: 109.3
+  place: 5
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: С. М.
+  score: 106.8
+  place: 6
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: МОННА
+  score: 106.3
+  place: 7
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: POLYUSH
+  score: 105.3
+  place: 8
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: Г. А.
+  score: 103.9
+  place: 9
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: EMILY
+  score: 101.8
+  place: 10
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: О. А.
+  score: 99.7
+  place: 11
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: З. М.
+  score: 99.6
+  place: 12
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: L. S.
+  score: 98.7
+  place: 13
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: С. К.
+  score: 98.7
+  place: 14
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: Ч. М.
+  score: 97.4
+  place: 15
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: С. К.
+  score: 96.5
+  place: 16
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: Л. М.
+  score: 96.1
+  place: 17
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: Р. Е.
+  score: 95.9
+  place: 18
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: ТАЯ
+  score: 95.8
+  place: 19
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: Щ. А.
+  score: 94.9
+  place: 20
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: Ч. А.
+  score: 93.4
+  place: 21
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: А. В.
+  score: 93.0
+  place: 22
+  published: true
+- nomination: best-solo-kids
+  level: pro
+  participant: А. С.
+  score: 92.2
+  place: 23
+  published: true
+- nomination: best-duets-kids
+  participant: С. П.
+  score: 115.5
+  place: 1
+  published: true
+- nomination: best-duets-kids
+  participant: Г. В. и С. К.
+  score: 115.2
+  place: 2
+  published: true
+- nomination: best-duets-kids
+  participant: AFROTWINS
+  score: 112.6
+  place: 3
+  published: true
+- nomination: best-duets-kids
+  participant: A2N
+  score: 104.5
+  place: 4
+  published: true
+- nomination: best-duets-kids
+  participant: VALLI
+  score: 103.8
+  place: 5
+  published: true
+- nomination: best-duets-kids
+  participant: V. S.
+  score: 100.9
+  place: 6
+  published: true
+- nomination: best-duets-kids
+  participant: P.L
+  score: 100.2
+  place: 7
+  published: true
+- nomination: best-duets-kids
+  participant: RRRUSH
+  score: 100.2
+  place: 8
+  published: true
+- nomination: best-duets-kids
+  participant: VIXEN
+  score: 99.2
+  place: 9
+  published: true
+- nomination: best-duets-kids
+  participant: D. T.
+  score: 97.4
+  place: 10
+  published: true
+- nomination: best-duets-adults
+  participant: BLISS
+  score: 114.0
+  place: 1
+  published: true
+- nomination: best-duets-adults
+  participant: CHERRYVENOM
+  score: 108.3
+  place: 2
+  published: true
+- nomination: best-duets-adults
+  participant: FINK U FREEKY
+  score: 106.1
+  place: 3
+  published: true
+- nomination: best-duets-adults
+  participant: AMOUR
+  score: 105.4
+  place: 4
+  published: true
+- nomination: best-duets-adults
+  participant: LUMI ME
+  score: 101.4
+  place: 5
+  published: true
+- nomination: best-duets-adults
+  participant: DIWE
+  score: 98.2
+  place: 6
+  published: true
+- nomination: best-duets-adults
+  participant: KORNI
+  score: 97.4
+  place: 7
+  published: true
+- nomination: best-duets-adults
+  participant: LA'NEYLA HEELS
+  score: 94.4
+  place: 8
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: ЭВА
+  score: 156.0
+  place: 1
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: M. A.
+  score: 148.5
+  place: 2
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: Р. Д.
+  score: 147.2
+  place: 3
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: Ф. Д.
+  score: 145.5
+  place: 4
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: С. К.
+  score: 143.7
+  place: 5
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: LAATIIX
+  score: 140.1
+  place: 6
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: SOFI
+  score: 137.6
+  place: 7
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: К. А.
+  score: 135.4
+  place: 8
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: Н. Н.
+  score: 134.4
+  place: 9
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: А. А.
+  score: 130.9
+  place: 10
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: GURA
+  score: 129.7
+  place: 11
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: А. А.
+  score: 129.1
+  place: 12
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: К. А.
+  score: 127.8
+  place: 13
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: Л. К.
+  score: 126.9
+  place: 14
+  published: true
+- nomination: best-solo-adults-sneakers
+  level: pro
+  participant: SIVA
+  score: 125.4
+  place: 15
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: С. Д.
+  score: 166.7
+  place: 1
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: Е. Д.
+  score: 159.1
+  place: 2
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: П. В.
+  score: 158.7
+  place: 3
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: Ц. И.
+  score: 157.0
+  place: 4
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: К. Е.
+  score: 153.0
+  place: 5
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: SEVENAPKA
+  score: 151.4
+  place: 6
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: С. Е.
+  score: 147.9
+  place: 7
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: DVORETSKO'VAA
+  score: 146.9
+  place: 8
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: Л. М.
+  score: 143.5
+  place: 9
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: Б. В.
+  score: 142.5
+  place: 10
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: Н. Т.
+  score: 142.3
+  place: 11
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: GURA
+  score: 140.2
+  place: 12
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: К. Д.
+  score: 139.4
+  place: 13
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: С. А.
+  score: 139.2
+  place: 14
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: ЛЁНЯ
+  score: 138.1
+  place: 15
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: К. А.
+  score: 136.2
+  place: 16
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: Р. А.
+  score: 134.9
+  place: 17
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: KOTIXO
+  score: 132.7
+  place: 18
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: MILENA
+  score: 132.6
+  place: 19
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: EWSA
+  score: 129.1
+  place: 20
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: Л. В.
+  score: 128.8
+  place: 21
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: КНП
+  score: 128.8
+  place: 22
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: Ж. М.
+  score: 128.0
+  place: 23
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: OWLEY
+  score: 127.8
+  place: 24
+  published: true
+- nomination: best-solo-adults-heels
+  level: pro
+  participant: SONYASHES
+  score: 127.2
+  place: 25
+  published: true
+- nomination: best-mini-groups
+  level: beg
+  participant: CHUNJIA
+  score: 112.2
+  place: 1
+  published: true
+- nomination: best-mini-groups
+  level: beg
+  participant: HI BITCHES
+  score: 110.4
+  place: 2
+  published: true
+- nomination: best-mini-groups
+  level: beg
+  participant: FOURSIDE
+  score: 95.2
+  place: 3
+  published: true
+- nomination: best-mini-groups
+  level: beg
+  participant: DIFF
+  score: 95.0
+  place: 4
+  published: true
+- nomination: best-mini-groups
+  level: beg
+  participant: ТРИКОШКИ
+  score: 94.3
+  place: 5
+  published: true
+- nomination: best-mini-groups
+  level: pro
+  participant: SABALA CREW
+  score: 112.2
+  place: 1
+  published: true
+- nomination: best-mini-groups
+  level: pro
+  participant: OWNED
+  score: 110.4
+  place: 2
+  published: true
+- nomination: best-mini-groups
+  level: pro
+  participant: D/FORM
+  score: 95.2
+  place: 3
+  published: true
+- nomination: best-mini-groups
+  level: pro
+  participant: BLISSS
+  score: 95.0
+  place: 4
+  published: true
+- nomination: best-mini-groups
+  level: pro
+  participant: DIWE
+  score: 94.3
+  place: 5
+  published: true
+- nomination: best-baby
+  participant: БЕЙБИ ТИИМ
+  score: 114.7
+  place: 1
+  published: true
+- nomination: best-baby
+  participant: ТАНЦ-КВАРТАЛ
+  score: 112.5
+  place: 2
+  published: true
+- nomination: best-kids
+  level: beg
+  participant: СТУДИЯ ТАНЦА "МЕТАФОРА"
+  score: 107.5
+  place: 1
+  published: true
+- nomination: best-kids
+  level: beg
+  participant: MARY DI
+  score: 100.6
+  place: 2
+  published: true
+- nomination: best-kids
+  level: beg
+  participant: БАРНИ
+  score: 100.4
+  place: 3
+  published: true
+- nomination: best-kids
+  level: beg
+  participant: ФЛЕШКИДС 2
+  score: 97.7
+  place: 4
+  published: true
+- nomination: best-kids
+  level: beg
+  participant: MD ДЕТКИ
+  score: 97.4
+  place: 5
+  published: true
+- nomination: best-kids
+  level: beg
+  participant: START&STARS
+  score: 96.1
+  place: 6
+  published: true
+- nomination: best-kids
+  level: beg
+  participant: SODA
+  score: 94.6
+  place: 7
+  published: true
+- nomination: best-kids
+  level: beg
+  participant: MARY DI MEGA
+  score: 94.5
+  place: 8
+  published: true
+- nomination: best-kids
+  level: beg
+  participant: ГРОТЕСК СТАЙЛ
+  score: 90.0
+  place: 9
+  published: true
+- nomination: best-kids
+  level: pro
+  participant: MAFIA KIDS
+  score: 119.2
+  place: 1
+  published: true
+- nomination: best-kids
+  level: pro
+  participant: EXPROMT DANCE FAMILY
+  score: 111.1
+  place: 2
+  published: true
+- nomination: best-kids
+  level: pro
+  participant: SILVA MINI KIDS
+  score: 108.7
+  place: 3
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: HIP-HOP KVARTAL
+  score: 113.9
+  place: 1
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: MINI FIVE
+  score: 113.0
+  place: 2
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: NE DETKI
+  score: 112.1
+  place: 3
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: ВЕРА
+  score: 104.8
+  place: 4
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: SPACE CREW
+  score: 104.6
+  place: 5
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: DRIVE
+  score: 104.6
+  place: 6
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: JUST FLOW
+  score: 103.3
+  place: 7
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: KOMODO CREW
+  score: 102.3
+  place: 8
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: SILVA AK
+  score: 100.4
+  place: 9
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: GIRLY GROOVE
+  score: 99.6
+  place: 10
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: SUNRISE KIDS
+  score: 98.0
+  place: 11
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: СЕМНАШКА THE BEST
+  score: 97.4
+  place: 12
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: 248 CREW
+  score: 96.1
+  place: 13
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: L&L
+  score: 94.1
+  place: 14
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: LA CREW
+  score: 93.2
+  place: 15
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: MESSED UP
+  score: 90.6
+  place: 16
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: ABRA CREW
+  score: 90.1
+  place: 17
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: КОННЕКТ
+  score: 89.6
+  place: 18
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: '11.10'
+  score: 88.7
+  place: 19
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: MD DANCE STUDIO
+  score: 87.9
+  place: 20
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: JZ CREW
+  score: 84.2
+  place: 21
+  published: true
+- nomination: best-juniors
+  level: beg
+  participant: STAR CREW
+  score: 83.4
+  place: 22
+  published: true
+- nomination: best-juniors
+  level: pro
+  participant: A-TEAM
+  score: 115.1
+  place: 1
+  published: true
+- nomination: best-juniors
+  level: pro
+  participant: DANCE BEAT
+  score: 113.7
+  place: 2
+  published: true
+- nomination: best-juniors
+  level: pro
+  participant: SILVA ДЕТИ
+  score: 109.5
+  place: 3
+  published: true
+- nomination: best-juniors
+  level: pro
+  participant: ПРОКАЧ TEAM
+  score: 107.1
+  place: 4
+  published: true
+- nomination: best-juniors
+  level: pro
+  participant: SILVA KIDS
+  score: 102.4
+  place: 5
+  published: true
+- nomination: best-juniors
+  level: pro
+  participant: КИ_ПЯТОК
+  score: 102.1
+  place: 6
+  published: true
+- nomination: best-juniors
+  level: pro
+  participant: CRISPY CREW
+  score: 95.7
+  place: 7
+  published: true
+- nomination: best-varsity
+  level: beg
+  participant: THE FIVE CREW
+  score: 113.9
+  place: 1
+  published: true
+- nomination: best-varsity
+  level: beg
+  participant: FAM24
+  score: 106.1
+  place: 2
+  published: true
+- nomination: best-varsity
+  level: beg
+  participant: NOX CREW
+  score: 102.7
+  place: 3
+  published: true
+- nomination: best-varsity
+  level: beg
+  participant: SUNRISE ZOOM
+  score: 100.8
+  place: 4
+  published: true
+- nomination: best-varsity
+  level: beg
+  participant: LIVEN
+  score: 96.4
+  place: 5
+  published: true
+- nomination: best-varsity
+  level: beg
+  participant: TRIBE
+  score: 96.1
+  place: 6
+  published: true
+- nomination: best-varsity
+  level: beg
+  participant: ICY
+  score: 95.8
+  place: 7
+  published: true
+- nomination: best-varsity
+  level: beg
+  participant: VB CREW
+  score: 95.6
+  place: 8
+  published: true
+- nomination: best-varsity
+  level: beg
+  participant: FAM
+  score: 95.3
+  place: 9
+  published: true
+- nomination: best-varsity
+  level: beg
+  participant: ДИКИЕ
+  score: 91.9
+  place: 10
+  published: true
+- nomination: best-varsity
+  level: beg
+  participant: DS TEAM
+  score: 89.5
+  place: 11
+  published: true
+- nomination: best-varsity
+  level: pro
+  participant: MAFIA JUNIOR
+  score: 163.5
+  place: 1
+  published: true
+- nomination: best-varsity
+  level: pro
+  participant: EXPROMT DANCE FAMILY
+  score: 156.2
+  place: 2
+  published: true
+- nomination: best-varsity
+  level: pro
+  participant: TVORCHI TEENS
+  score: 152.4
+  place: 3
+  published: true
+- nomination: best-varsity
+  level: pro
+  participant: ТОЧКАСВЯЗИ
+  score: 146.1
+  place: 4
+  published: true
+- nomination: best-varsity
+  level: pro
+  participant: FLOW / ПОРЯДКОВЫЙ НОМЕР
+  score: 143.1
+  place: 5
+  published: true
+- nomination: best-varsity
+  level: pro
+  participant: FLOW / ДЕВИЧЬЯ КРАСА
+  score: 139.1
+  place: 6
+  published: true
+- nomination: best-varsity
+  level: pro
+  participant: BOOGIE FAM
+  score: 138.1
+  place: 7
+  published: true
+- nomination: best-experimental
+  participant: МАСТЕРСКАЯ СОВРЕМЕННОГО ТАНЦА "ПОСТУПЬ"
+  score: 148.7
+  place: 1
+  published: true
+- nomination: best-experimental
+  participant: ТРАЕКТОРИЯ
+  score: 140.8
+  place: 2
+  published: true
+- nomination: best-experimental
+  participant: ИНТЕГРАЛ
+  score: 137.3
+  place: 3
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: SABALA CREW
+  score: 161.8
+  place: 1
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: КУБЫ
+  score: 148.0
+  place: 2
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: AFRO DIZIAC
+  score: 144.9
+  place: 3
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: ZANZI
+  score: 139.6
+  place: 4
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: SUNRISE 2.0
+  score: 137.5
+  place: 5
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: SUNRISE LEGENDS
+  score: 134.5
+  place: 6
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: DRIP CHAMPS
+  score: 134.0
+  place: 7
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: FIVEC
+  score: 133.1
+  place: 8
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: STATEMENT
+  score: 132.4
+  place: 9
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: SUNGIRLS
+  score: 130.3
+  place: 10
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: ТЕАТР ТАНЦА «МОДЕРН»
+  score: 129.4
+  place: 11
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: MOTHER FATHER DANCE CREW
+  score: 125.2
+  place: 12
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: ES GIRLS
+  score: 119.2
+  place: 13
+  published: true
+- nomination: best-adults
+  level: beg
+  participant: HOTSHOT DIVAS
+  score: 117.3
+  place: 14
+  published: true
+- nomination: best-adults
+  level: pro
+  participant: GASPACHO
+  score: 155.6
+  place: 1
+  published: true
+- nomination: best-adults
+  level: pro
+  participant: SUNRISE
+  score: 154.4
+  place: 2
+  published: true
+- nomination: best-adults
+  level: pro
+  participant: SILVA
+  score: 150.8
+  place: 3
+  published: true
+- nomination: best-adults
+  level: pro
+  participant: TEAM SPIRIT
+  score: 143.8
+  place: 4
+  published: true
+- nomination: best-adults
+  level: pro
+  participant: VSD
+  score: 140.0
+  place: 5
+  published: true
+- nomination: best-adults
+  level: pro
+  participant: AZA
+  score: 137.5
+  place: 6
+  published: true
+- nomination: best-heels
+  level: beg
+  participant: WHITE TIGHTS
+  score: 153.7
+  place: 1
+  published: true
+- nomination: best-heels
+  level: beg
+  participant: ХИЛСТЕ!
+  score: 139.4
+  place: 2
+  published: true
+- nomination: best-heels
+  level: beg
+  participant: ДОБРЫЙ ВЕЧЕР
+  score: 136.9
+  place: 3
+  published: true
+- nomination: best-heels
+  level: beg
+  participant: OTHER
+  score: 135.2
+  place: 4
+  published: true
+- nomination: best-heels
+  level: beg
+  participant: DEVOCHKI PIE
+  score: 133.9
+  place: 5
+  published: true
+- nomination: best-heels
+  level: beg
+  participant: ICONIC HEELS
+  score: 132.7
+  place: 6
+  published: true
+- nomination: best-heels
+  level: beg
+  participant: АДМИНИСТРАЦИЯ
+  score: 131.3
+  place: 7
+  published: true
+- nomination: best-heels
+  level: beg
+  participant: GRACE HEELS
+  score: 125.7
+  place: 8
+  published: true
+- nomination: best-strip
+  level: beg
+  participant: TUNE
+  score: 147.6
+  place: 1
+  published: true
+- nomination: best-strip
+  level: beg
+  participant: ТАКИЕ
+  score: 146.9
+  place: 2
+  published: true
+- nomination: best-strip
+  level: beg
+  participant: DEEKED
+  score: 138.1
+  place: 3
+  published: true
+- nomination: best-strip
+  level: beg
+  participant: ELEVEN
+  score: 137.7
+  place: 4
+  published: true
+- nomination: best-strip
+  level: beg
+  participant: SHEEPS
+  score: 136.8
+  place: 5
+  published: true
+- nomination: best-strip
+  level: beg
+  participant: N'KISS
+  score: 134.4
+  place: 6
+  published: true
+- nomination: best-strip-heels
+  level: pro
+  participant: В КВАДРАТЕ
+  score: 155.4
+  place: 1
+  published: true
+- nomination: best-strip-heels
+  level: pro
+  participant: ЕДИНИЧКА
+  score: 154.1
+  place: 2
+  published: true
+- nomination: best-strip-heels
+  level: pro
+  participant: SILVA
+  score: 149.9
+  place: 3
+  published: true
+- nomination: best-strip-heels
+  level: pro
+  participant: GORGONA'SSTEAM
+  score: 149.6
+  place: 4
+  published: true
+- nomination: best-strip-heels
+  level: pro
+  participant: GORGONA TEAM
+  score: 147.2
+  place: 5
+  published: true
+- nomination: best-strip-heels
+  level: pro
+  participant: FORTIS
+  score: 146.9
+  place: 6
+  published: true
+- nomination: best-strip-heels
+  level: pro
+  participant: SXS
+  score: 144.5
+  place: 7
+  published: true
+- nomination: best-strip-heels
+  level: pro
+  participant: БАРХАТ
+  score: 141.1
+  place: 8
+  published: true
+- nomination: best-strip-heels
+  level: pro
+  participant: ILMARE
+  score: 139.2
+  place: 9
+  published: true

@@ -252,6 +252,9 @@ def test_sync_cli_writes_alerts_next_to_the_site(tmp_path: Path) -> None:
             str(tmp_path / "2026.d"),
             "--alerts-out",
             str(alerts_out),
+            # Оценки судей — тоже в tmp: боевой content/scores.yaml тест не трогает.
+            "--scores-out",
+            str(tmp_path / "scores.yaml"),
         ]
     )
 

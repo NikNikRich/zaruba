@@ -35,7 +35,7 @@
 | `/ratings` | методика `v1` и честное пустое состояние; таблиц нет, раздел за флагом |
 | Служебные `/about`, `/rules`, `/privacy`, `/takedown` | готово |
 | SEO: JSON-LD, `sitemap.xml`, `robots.txt`, canonical | готово |
-| Публикация: GitHub Pages по расписанию, ручной деплой на VPS | готово: `pages-max.yml` (Pages + данные таблиц), `docker-compose.yml`, `Caddyfile`, `deploy/setup_vps.sh`, `deploy.yml`, `sync-sheets.yml` |
+| Публикация: GitHub Pages по пушу в `main`, ручной сценарий VPS | готово: `pages-max.yml` собирает статику из `content/` (активности отключены, `09` §9.15), `docker-compose.yml`, `Caddyfile`, `deploy/setup_vps.sh` |
 | Презентационные данные (`docs/07`) | таблицы `docs/templates/*.csv`, overlay `content/editions/2026.d/`, флаг `ZARUBA_PREVIEW_ENABLED` |
 | `/organizers` | не сделано: публичных данных нет |
 | Тайминг блоков 2026, `.ics` | ждём данные организаторов |

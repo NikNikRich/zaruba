@@ -26,6 +26,7 @@ from .models import (
     HistoryEntry,
     JudgeScore,
     Nomination,
+    NominationLevel,
     Photo,
     ResultNomination,
     Results,
@@ -704,9 +705,14 @@ def _check_scores(feed: ScoreFeed, bundle: EditionBundle, path: Path) -> None:
     edition = bundle.edition
     if feed.edition != edition.edition:
         raise ContentError(f"{path}: в файле выпуск {feed.edition}, а ожидался {edition.edition}")
+    for source_id in feed.source_ids:
+        if source_id not in edition.source_index:
+            raise ContentError(f"{path}: неизвестный source_id «{source_id}»")
     nominations = edition.nomination_index
-    seen: set[tuple[str, str]] = set()
-    places: dict[str, list[int]] = {}
+    seen: set[tuple[str, str | None, str]] = set()
+    # Места считаются по (номинация, уровень): в ВК итоги БЕГ и ПРО — два
+    # отдельных списка, и «1 место» в каждом из них законно.
+    places: dict[tuple[str, str | None], list[int]] = {}
     for row in feed.rows:
         found = nominations.get(row.nomination)
         if found is None:
@@ -717,21 +723,47 @@ def _check_scores(feed: ScoreFeed, bundle: EditionBundle, path: Path) -> None:
             raise ContentError(
                 f"{path}: «{row.nomination}» — каркас каталога, а не номинация выпуска"
             )
+        level = row.level.value if row.level is not None else None
+        if row.level is not None and row.level not in found.levels:
+            raise ContentError(
+                f"{path}: {row.nomination}: уровня «{row.level.label}» нет в номинации выпуска"
+            )
         _check_score_name(path, row, found)
         if not row.published:
             continue
-        key = (row.nomination, row.participant)
+        key = (row.nomination, level, row.participant)
         if key in seen:
-            raise ContentError(f"{path}: {row.nomination}: «{row.participant}» указан дважды")
-        seen.add(key)
+            raise ContentError(
+                f"{path}: {_score_label(row.nomination, level)}: «{row.participant}» указан дважды"
+            )
+        if not _is_initials_only(row.participant):
+            # Инициалы — не идентификатор: у двух детей они совпадают, и запрет
+            # повтора заставлял бы публиковать фамилию (§6.1 п. 6).
+            seen.add(key)
         if row.place is not None:
-            places.setdefault(row.nomination, []).append(row.place)
+            places.setdefault((row.nomination, level), []).append(row.place)
 
-    for slug, values in places.items():
+    for (slug, level), values in places.items():
+        label = _score_label(slug, level)
         if len(set(values)) != len(values):
-            raise ContentError(f"{path}: {slug}: место присвоено дважды")
+            raise ContentError(f"{path}: {label}: место присвоено дважды")
         if sorted(values) != list(range(1, len(values) + 1)):
-            raise ContentError(f"{path}: {slug}: места идут не подряд — {sorted(values)}")
+            raise ContentError(f"{path}: {label}: места идут не подряд — {sorted(values)}")
+
+
+def _is_initials_only(participant: str) -> bool:
+    """Имя из одних инициалов: «А. К.» или дуэт «А. К. и Л. В.»."""
+
+    parts = participant.split(" и ")
+    return bool(parts) and all(INITIALS_RE.match(part) for part in parts)
+
+
+def _score_label(slug: str, level: str | None) -> str:
+    """Подпись для ошибки: у уровня есть название, у остальных — только код."""
+
+    if level is None:
+        return slug
+    return f"{slug} ({NominationLevel(level).label})"
 
 
 def load_scores(settings: Settings | None = None) -> ScoreFeed | None:

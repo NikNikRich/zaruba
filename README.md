@@ -313,10 +313,11 @@ docker compose up -d --build
 docker compose ps                    # web — healthy, caddy — running
 ```
 
-Основная публикация — GitHub Pages без сервера: пуш в `main` и расписание раз в
-30 минут запускают `pages-max.yml`, который сам забирает данные из Google Таблиц
-(`docs/09`). Выкладка на VPS осталась ручной: вкладка `Actions` → `deploy` →
-**Run workflow**; `sync-sheets` — тоже по кнопке.
+Единственная публикация — бесплатный GitHub Pages без сервера: пуш в `main`
+(или `Actions` → `pages-max` → **Run workflow**) собирает статику из `content/`
+и публикует её. Активности отключены 19.12.2026 (`docs/09` §9.15): ни Google
+Таблиц, ни рассылки в MAX, ни бота с мониторингом ВК в контуре сборки больше
+нет; VPS-вариант (`docker compose`, `deploy/`) остался ручным сценарием.
 
 Что важно именно для этого проекта:
 
