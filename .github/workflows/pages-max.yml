@@ -1,27 +1,18 @@
 name: pages-max
 
 # Статика Mini App для мессенджера MAX на бесплатном GitHub Pages (docs/09).
-# Данные те же, что у боевого сайта: перед сборкой забираем листы из Google
-# Таблиц. Коммитов здесь нет — Pages публикует результат сборки, а не историю
-# репозитория, поэтому `contents: read`.
-#
-# Важно: GitHub запускает `schedule` только из workflow-файла в ветке по
-# умолчанию, поэтому `main` есть и в пуше, и в расписании. Ветка
-# `feat/max-miniapp` остаётся в пуше, чтобы публиковать предпросмотр до слияния
-# (docs/09 §9.6).
+# Активности отключены 19.12.2026 (docs/09 §9.15): workflow только собирает
+# страницы из контента репозитория и публикует их. Выгрузки Google Таблиц,
+# рассылки оповещений в MAX, коммита лога и расписания здесь больше нет —
+# сайт обновляется пушем в `main` или кнопкой «Run workflow».
 on:
   push:
-    branches: [feat/max-miniapp, main]
-  schedule:
-    # Раз в 30 минут: владелец правит таблицу — Mini App обновляется сам.
-    # GitHub может задержать запуск в пиковые минуты, данные меняют руками.
-    - cron: "*/30 * * * *"
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  # Публикация Pages и коммит лога отправленных оповещений: без лога в репозитории
-  # следующий запуск (новый runner, чистое дерево) разослал бы те же строки снова.
-  contents: write
+  # Страницы публикуются, а не коммитятся: истории репозитория workflow не меняет.
+  contents: read
   pages: write
   id-token: write
 
@@ -49,34 +40,11 @@ jobs:
           python -m pip install --require-hashes -r requirements-dev.lock
           python -m pip install --no-deps -e .
 
-      - name: Настроена ли таблица
-        id: cfg
-        env:
-          ZARUBA_SHEETS_MAP: ${{ secrets.ZARUBA_SHEETS_MAP }}
-        run: |
-          # В форке и до настройки секретов сборка не падает, а честно идёт на
-          # данных репозитория: красный workflow каждые полчаса никому не нужен.
-          if [ -z "${ZARUBA_SHEETS_MAP:-}" ]; then
-            echo "ready=0" >> "$GITHUB_OUTPUT"
-            echo "::notice::ZARUBA_SHEETS_MAP не задан — сборка на данных репозитория"
-          else
-            echo "ready=1" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Выгрузка листов
-        if: steps.cfg.outputs.ready == '1'
-        env:
-          ZARUBA_SHEET_ID: ${{ secrets.ZARUBA_SHEET_ID }}
-          ZARUBA_SHEETS_MAP: ${{ secrets.ZARUBA_SHEETS_MAP }}
-        # Скрипт атомарен: если хоть один лист не скачался, файлы остаются
-        # прежними, а шаг падает — битый YAML в `dist` не уедет.
-        run: python -m zaruba.sync_tables --from-sheets
-
       - name: Контент выпусков
         run: python -m zaruba.content check
 
       - name: Тесты
-        # Правка таблицы не должна ломать страницы: Mini App — та же вёрстка,
+        # Правка контента не должна ломать страницы: Mini App — та же вёрстка,
         # что и сайт, только с другим флагом окружения.
         run: python -m pytest -q
 
@@ -91,38 +59,6 @@ jobs:
           python scripts/build_max_dist.py
           test -f dist/index.html
           test -f dist/.nojekyll
-
-      - name: Срочные оповещения в MAX
-        # Кнопка «Run workflow» — способ разослать оповещение сразу после правки
-        # таблицы, не дожидаясь получасового расписания (docs/09 §9.9).
-        env:
-          ZARUBA_MAX_BOT_TOKEN: ${{ secrets.ZARUBA_MAX_BOT_TOKEN }}
-          ZARUBA_MAX_BOT_NAME: ${{ secrets.ZARUBA_MAX_BOT_NAME }}
-          ZARUBA_MAX_BOT_SITE_URL: ${{ secrets.ZARUBA_MAX_BOT_SITE_URL }}
-          ZARUBA_MAX_ALERT_CHAT_ID: ${{ secrets.ZARUBA_MAX_ALERT_CHAT_ID }}
-        # Сбой доставки не отменяет публикацию страниц: лог не пополнится, и
-        # строка уйдёт при следующем запуске.
-        continue-on-error: true
-        run: python -m zaruba.max_notify --send-alerts
-
-      - name: Сохранить лог отправленных
-        # В git едет ровно один файл: `dist` публикует Pages, overlay из таблиц
-        # в репозиторий не коммитится.
-        run: |
-          files=$(ls content/editions/*.d/sent_alerts.json 2>/dev/null || true)
-          if [ -z "$files" ]; then
-            echo "лога отправленных нет — сохранять нечего"
-            exit 0
-          fi
-          git add $files
-          if git diff --cached --quiet; then
-            echo "лог отправленных не изменился"
-            exit 0
-          fi
-          git config user.name "zaruba-max[bot]"
-          git config user.email "zaruba-max@users.noreply.github.com"
-          git commit -m "chore: лог срочных оповещений MAX [skip ci]"
-          git push
 
       - name: Подготовка Pages
         uses: actions/configure-pages@v5
@@ -141,3 +77,4 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+

@@ -1126,19 +1126,30 @@ def write_scores(feed: ScoreFeed, path: Path = SCORES_PATH) -> Path:
         except (yaml.YAMLError, ValidationError):
             loaded = None
         if loaded is not None:
+            if loaded.source_ids and not feed.source_ids:
+                # Официальные итоги из ВК (`source_ids`) выгрузка листа не
+                # перезаписывает: лист — протокол судей, а не итоги чемпионата.
+                return path
             current = [row.model_dump(mode="json") for row in loaded.published]
-            if loaded.edition == feed.edition and current == payload:
+            if (
+                loaded.edition == feed.edition
+                and loaded.source_ids == feed.source_ids
+                and current == payload
+            ):
                 return path
     elif not payload:
         return path
 
     path.parent.mkdir(parents=True, exist_ok=True)
+    document: dict[str, object] = {
+        "edition": feed.edition,
+        "updated_at": feed.updated_at.isoformat(),
+    }
+    if feed.source_ids:
+        document["source_ids"] = list(feed.source_ids)
+    document["rows"] = payload
     text = yaml.safe_dump(
-        {
-            "edition": feed.edition,
-            "updated_at": feed.updated_at.isoformat(),
-            "rows": payload,
-        },
+        document,
         allow_unicode=True,
         sort_keys=False,
     )
@@ -1173,6 +1184,10 @@ def _check_scores(feed: ScoreFeed, path: Path) -> list[str]:
     problems: list[str] = []
     if current.edition != feed.edition:
         problems.append(f"{path}: выпуск {current.edition}, а в таблице {feed.edition}")
+    if current.source_ids and not feed.source_ids:
+        # Файл заполнен официальной публикацией (`source_ids` — посты ВК), а не
+        # листом «Оценки судей»: строки листа его не описывают, и сверять их нечем.
+        return problems
     if [row.model_dump(mode="json") for row in current.published] != payload:
         problems.append(f"оценки судей расходятся с {path.name}")
     return problems

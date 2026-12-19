@@ -19,10 +19,18 @@ import yaml
 from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
+from pydantic import ValidationError
 
 from zaruba import sync_tables as sync_tables_module
 from zaruba.config import Settings
-from zaruba.content import ContentError, load_edition, load_site, merge_overlay, overlay_dir
+from zaruba.content import (
+    ContentError,
+    load_edition,
+    load_scores,
+    load_site,
+    merge_overlay,
+    overlay_dir,
+)
 from zaruba.main import create_app
 from zaruba.models import AlertStatus, Edition, JudgeScore, ScoreFeed
 from zaruba.sync_tables import (
@@ -40,6 +48,7 @@ from zaruba.sync_tables import (
     TableError,
     TableSpec,
     _base_rows,
+    _check_scores,
     build_overlay,
     drop_preview,
     fetch_sheet_text,
@@ -234,11 +243,26 @@ def test_bad_tag_and_duplicate_slug_are_reported(tmp_path: Path) -> None:
 
 def test_cli_check_write_and_drop(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     out_dir = tmp_path / "2026.d"
+    alerts_out = tmp_path / "alerts.yaml"
+    scores_out = tmp_path / "scores.yaml"
 
     assert main(["--check", "--tables-dir", str(TABLES), "--base", str(BASE)]) == 0
     assert "real: 23, preview: 138" in capsys.readouterr().out
 
-    args = ["--tables-dir", str(TABLES), "--base", str(BASE), "--out-dir", str(out_dir)]
+    # Файлы оповещений и оценок пишутся в tmp, а не в боевой content/:
+    # иначе тест перезаписывал бы их ответами листа.
+    args = [
+        "--tables-dir",
+        str(TABLES),
+        "--base",
+        str(BASE),
+        "--out-dir",
+        str(out_dir),
+        "--alerts-out",
+        str(alerts_out),
+        "--scores-out",
+        str(scores_out),
+    ]
     assert main(args) == 0
     assert out_dir.is_dir()
 
@@ -1081,6 +1105,8 @@ def _published_feed() -> ScoreFeed:
 
 
 def test_confirmed_scores_reach_the_results_page(content_settings: Settings) -> None:
+    # В копии контента лежит боевой scores.yaml с официальными итогами: пишем свой фид.
+    content_settings.scores_file.unlink(missing_ok=True)
     write_scores(_published_feed(), content_settings.scores_file)
 
     with TestClient(create_app(content_settings)) as client:
@@ -1090,6 +1116,149 @@ def test_confirmed_scores_reach_the_results_page(content_settings: Settings) -> 
     assert "А. К." in html
     assert "31,5" in html
     assert "БЕСТ ЗАРУБА СОЛО ДЕТИ" in html
+
+
+def test_scores_source_ids_are_rendered_as_the_primary_source(
+    content_settings: Settings,
+) -> None:
+    """Подтверждённые строки называют первоисточник выпуска (docs/06 §6.28)."""
+
+    feed = _published_feed().model_copy(update={"source_ids": ["vk-results-day1"]})
+    write_scores(feed, content_settings.scores_file)
+
+    with TestClient(create_app(content_settings)) as client:
+        html = client.get("/results").text
+
+    assert "Первоисточник" in html
+    assert "https://vk.com/wall-185685166_307" in html
+
+
+def test_unknown_scores_source_is_rejected(content_settings: Settings) -> None:
+    feed = _published_feed().model_copy(update={"source_ids": ["vk-nowhere"]})
+    write_scores(feed, content_settings.scores_file)
+
+    with pytest.raises(ContentError, match="неизвестный source_id"):
+        load_scores(content_settings)
+
+
+def test_duplicate_sources_are_rejected() -> None:
+    with pytest.raises(ValidationError, match="источник указан дважды"):
+        ScoreFeed(
+            edition=2026,
+            updated_at=EVENT_NOW,
+            source_ids=["vk-results-day1", "vk-results-day1"],
+        )
+
+
+def _leveled_feed() -> ScoreFeed:
+    return ScoreFeed(
+        edition=2026,
+        updated_at=EVENT_NOW,
+        rows=[
+            JudgeScore(
+                nomination="best-kids",
+                level="beg",
+                participant="ЗВЁЗДЫ",
+                score=60.0,
+                place=1,
+                published=True,
+            ),
+            JudgeScore(
+                nomination="best-kids",
+                level="pro",
+                participant="КАБЛУК",
+                score=110.0,
+                place=1,
+                published=True,
+            ),
+        ],
+    )
+
+
+def test_scores_with_levels_keep_their_own_places(content_settings: Settings) -> None:
+    """БЕГ и ПРО — два зачёта: «1 место» в каждом законно (`docs/06` §6.28)."""
+
+    content_settings.scores_file.unlink(missing_ok=True)
+    write_scores(_leveled_feed(), content_settings.scores_file)
+    feed = load_scores(content_settings)
+
+    assert feed is not None
+    assert sorted(row.place for row in feed.published if row.place is not None) == [1, 1]
+
+    with TestClient(create_app(content_settings)) as client:
+        html = client.get("/results").text
+
+    assert 'id="score-best-kids-beg"' in html
+    assert 'id="score-best-kids-pro"' in html
+    assert '<span class="badge">БЕГ</span>' in html
+    assert '<span class="badge">ПРО</span>' in html
+    assert html.index('id="score-best-kids-beg"') < html.index('id="score-best-kids-pro"')
+
+
+def test_scores_level_must_belong_to_nomination(content_settings: Settings) -> None:
+    feed = ScoreFeed(
+        edition=2026,
+        updated_at=EVENT_NOW,
+        rows=[
+            JudgeScore(
+                nomination="best-baby",
+                level="beg",
+                participant="МАЛЫШИ",
+                score=10.0,
+                place=1,
+                published=True,
+            )
+        ],
+    )
+    content_settings.scores_file.unlink(missing_ok=True)
+    write_scores(feed, content_settings.scores_file)
+
+    with pytest.raises(ContentError, match="уровня «БЕГ» нет в номинации выпуска"):
+        load_scores(content_settings)
+
+
+def test_places_are_unique_within_one_level(content_settings: Settings) -> None:
+    feed = ScoreFeed(
+        edition=2026,
+        updated_at=EVENT_NOW,
+        rows=[
+            JudgeScore(
+                nomination="best-kids",
+                level="beg",
+                participant="ЗВЁЗДЫ",
+                score=60.0,
+                place=1,
+                published=True,
+            ),
+            JudgeScore(
+                nomination="best-kids",
+                level="beg",
+                participant="КАБЛУК",
+                score=59.0,
+                place=1,
+                published=True,
+            ),
+        ],
+    )
+    content_settings.scores_file.unlink(missing_ok=True)
+    write_scores(feed, content_settings.scores_file)
+
+    with pytest.raises(ContentError, match=r"best-kids \(БЕГ\): место присвоено дважды"):
+        load_scores(content_settings)
+
+
+def test_sheet_does_not_overwrite_official_vk_results(tmp_path: Path) -> None:
+    """Официальные итоги ВК (`source_ids`) выгрузка листа не трогает (`docs/06` §6.28)."""
+
+    path = tmp_path / "scores.yaml"
+    official = _published_feed().model_copy(update={"source_ids": ["vk-results-day1"]})
+    write_scores(official, path)
+    before = path.read_text(encoding="utf-8")
+    blank = ScoreFeed(edition=2026, updated_at=EVENT_NOW, rows=[])
+
+    assert _check_scores(blank, path) == [], "лист без строк официальные итоги не спорит"
+    assert write_scores(blank, path) == path
+    assert path.read_text(encoding="utf-8") == before, "файл остался прежним"
 
 
 def test_draft_scores_create_no_file_and_no_section(content_settings: Settings) -> None:
@@ -1107,6 +1276,8 @@ def test_draft_scores_create_no_file_and_no_section(content_settings: Settings) 
         ],
     )
 
+    # В копии контента лежит боевой `scores.yaml`: черновик проверяем на пустом месте.
+    content_settings.scores_file.unlink(missing_ok=True)
     path = write_scores(draft, content_settings.scores_file)
     assert not path.exists(), "черновик не должен создавать content/scores.yaml"
 

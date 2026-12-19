@@ -32,19 +32,28 @@
 {% if scores %}
 <section class="section" id="scores">
   <h2>Оценки судей {{ scores.edition }} — подтверждено оргкомитетом</h2>
-  <p class="muted small">Здесь только строки, которые главный судья или оргкомитет
-  отметили в таблице как «Опубликовать на сайте? — ДА». Черновики, строки с «НЕТ»
-  и пустые клетки не показываются ни на сайте, ни в мини-приложении.
+  <p class="muted small">Здесь только строки, подтверждённые организаторами: отметка
+  «Опубликовать на сайте? — ДА» в таблице «Оценки судей» или официальная публикация
+  итогов в сообществе «ЗАРУБА72». Черновики, строки с «НЕТ» и пустые клетки не
+  показываются ни на сайте, ни в мини-приложении.
   Данные обновлены {{ scores.updated_at|fmt_dt }}.</p>
+  {% if scores.sources %}
+  <p class="muted small">Первоисточник:
+  {% for source in scores.sources %}
+  <a href="{{ source.url }}" rel="noopener noreferrer nofollow">{{ source.title }}</a>{% if not loop.last %}, {% endif %}
+  {% endfor %}
+  · проверено {{ scores.sources[0].retrieved_at|fmt_dt }} · {{ scores.sources[0].trust.label }}.</p>
+  {% endif %}
 
   {% for item in scores.nominations %}
-  <section class="block" id="score-{{ item.slug }}">
+  <section class="block" id="score-{{ item.slug }}{% if item.level %}-{{ item.level.value }}{% endif %}">
     <div class="block-head">
-      <h3>{% if item.number %}{{ item.number }}. {% endif %}{{ item.title }}</h3>
+      <h3>{% if item.number %}{{ item.number }}. {% endif %}{{ item.title }}{% if item.level %}
+      <span class="badge">{{ item.level.label }}</span>{% endif %}</h3>
     </div>
     <div class="table-wrap">
       <table class="table table--results">
-        <caption class="sr-only">Оценки судей: {{ item.title }}</caption>
+        <caption class="sr-only">Оценки судей: {{ item.title }}{% if item.level %} — {{ item.level.label }}{% endif %}</caption>
         <thead>
           <tr>
             <th scope="col">Место</th>

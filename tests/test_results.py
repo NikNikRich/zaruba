@@ -7,17 +7,22 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from zaruba.config import Settings
-from zaruba.content import load_results_for, load_site
+from zaruba.content import load_results_for, load_scores, load_site
 from zaruba.main import create_app
 from zaruba.templating import score
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_results_page_renders_every_nomination(client: TestClient) -> None:
+def test_results_page_renders_every_nomination(client: TestClient, demo_settings: Settings) -> None:
     html = client.get("/results").text
+    scores = load_scores(demo_settings)
+    # Блок таблицы — пара «номинация + уровень»: у БЕГ и ПРО места свои.
+    official = (
+        len({(row.nomination, row.level) for row in scores.published}) if scores is not None else 0
+    )
 
-    assert html.count('class="table table--results"') == 21
+    assert html.count('class="table table--results"') == 21 + official
     assert "Результаты 2025" in html
     assert "Места расчётные" in html
     assert "BEST ZARUBA SOLO KIDS 3-9" in html
@@ -76,7 +81,7 @@ def test_unreadable_cell_drops_only_its_row(client: TestClient) -> None:
 def test_results_page_without_data_explains_why(tmp_path: Path) -> None:
     """Пустая папка результатов — законное состояние, а не 404."""
 
-    settings = Settings(results_dir=tmp_path / "results")
+    settings = Settings(results_dir=tmp_path / "results", scores_file=tmp_path / "scores.yaml")
     with TestClient(create_app(settings)) as client:
         response = client.get("/results")
 
